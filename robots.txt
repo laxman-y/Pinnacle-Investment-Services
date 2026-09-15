@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pinnacle-investment-services.vercel.app/sitemap.xml
+Sitemap: https://pinnacleinvestments.in/sitemap.xml

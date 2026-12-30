@@ -167,6 +167,14 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 .life-result-row .v{font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
 .life-note{margin-top:10px;max-width:80ch;color:var(--soft)}
 
+/* fund tools on home page */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin:32px 0 0;list-style:none}
+.kit li{border-top:1px solid #33527a;padding:20px 0 24px}
+.kit a{color:#fff;font-weight:650;font-size:1.3rem;font-stretch:108%;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.kit p{margin-top:6px}
+@media (max-width:960px){.kit{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.kit{grid-template-columns:1fr}}
+
 /* people and office */
 .meet{display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
 .person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:24px 0;border-top:1px solid #a9bdd0}
@@ -201,12 +209,14 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
 .disclaimer p{max-width:105ch;margin-bottom:12px}
 .dock{display:none}
 
-@media (max-width:960px){
+@media (max-width:1080px){
   .menu{display:block}
   nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 32px 24px}
   nav.open{display:flex}
   nav a:not(.btn){padding:12px 0;border-bottom:1px solid var(--line)}
   nav .btn{margin-top:18px}
+}
+@media (max-width:960px){
   .hero .wrap,.doors,.way,.calc-panel,.life-panel,.meet,.review-grid,.ready{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{gap:0}
   .growth{width:100%}
@@ -242,8 +252,8 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
     <button class="menu" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#approach">Approach</a>
       <a href="#calculators">Calculators</a>
+      <a href="mf-tools.html">Mutual fund tools</a>
       <a href="#contact">Contact</a>
       <a href="#review">Free review</a>
       <a href="#open-account" class="btn gold">Open an account</a>
@@ -476,6 +486,21 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
   </div>
 </section>
 
+<section class="band navy" id="fund-tools">
+  <div class="wrap">
+    <h2>Check any fund’s past returns</h2>
+    <p class="intro">Pick a mutual fund and see how it would have done, using its actual past NAVs.</p>
+    <ul class="kit">
+      <li><a href="mf-tools.html#sip">SIP returns</a><p>What a monthly SIP would be worth</p></li>
+      <li><a href="mf-tools.html#lumpsum">Lump sum returns</a><p>How a one-time investment grew</p></li>
+      <li><a href="mf-tools.html#swp">SWP returns</a><p>What is left after monthly withdrawals</p></li>
+      <li><a href="mf-tools.html#stp">STP returns</a><p>Moving money from one fund to another</p></li>
+      <li><a href="mf-tools.html#rolling">Rolling returns</a><p>The best, worst and usual outcomes</p></li>
+      <li><a href="mf-tools.html#compare">NAV and fund comparison</a><p>Up to four funds side by side</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band sky" id="contact">
   <div class="wrap meet">
     <div>
@@ -584,6 +609,7 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
           <li><a href="https://jplus.jainam.in/refer/VgqtOKAdgti5" target="_blank" rel="noopener">Premium account</a></li>
           <li><a href="https://jplus.jainam.in/refer/Ke3tMqgsStTx" target="_blank" rel="noopener">DIY account</a></li>
           <li><a href="#review">Free portfolio review</a></li>
+          <li><a href="mf-tools.html">Mutual fund tools</a></li>
         </ul>
       </div>
       <div>

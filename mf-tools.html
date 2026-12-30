@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual Fund Tools: SIP, SWP, STP and Rolling Returns | Pinnacle Investment Services</title>
+<meta name="description" content="Check any Indian mutual fund’s past SIP, lump sum, SWP, STP and rolling returns from actual NAVs, and compare up to four funds. Free tools from Pinnacle, Jaipur.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.pinnacleinvestments.in/mf-tools.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#0b2a4e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.pinnacleinvestments.in/mf-tools.html">
+<meta property="og:title" content="Mutual fund tools from Pinnacle Investment Services">
+<meta property="og:description" content="Open an account online. Mutual funds, fixed deposits, bonds, NCDs and free portfolio review. ARN 329310.">
+<meta property="og:image" content="https://www.pinnacleinvestments.in/hero-growth.jpg">
+<meta property="og:site_name" content="Pinnacle Investment Services">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anek Latin";src:url(anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(anek-rupee.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+20B9}
+:root{
+  --navy:#0b2a4e; --blue:#1f5a92; --sky:#e3edf6; --line:#c3d2e0;
+  --gold:#e0ab45; --gold-deep:#8a5a0c; --ink:#14263a; --soft:#4a5d72; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font-family:"Anek Latin",system-ui,sans-serif;font-size:1.125rem;line-height:1.5;color:var(--ink);background:var(--white)}
+[hidden]{display:none!important}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.navy :focus-visible,.premium :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:32px}
+h1,h2,h3{font-stretch:112%;font-weight:700;color:var(--navy);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);letter-spacing:-.015em}
+h3{font-size:1.45rem}
+.band{padding-block:clamp(64px,8vw,104px)}
+.sky{background:var(--sky)}
+.navy{background:var(--navy);color:#d3dfec}
+.navy h2,.navy h3{color:#fff}
+.intro{max-width:60ch;margin-top:16px;color:var(--soft)}
+.navy .intro{color:#d3dfec}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:6px;border:2px solid transparent;font-weight:650;text-decoration:none;cursor:pointer;text-align:center}
+.gold{background:var(--gold);color:var(--navy)}
+.gold:hover{background:#efc267}
+.outline{border-color:var(--navy);color:var(--navy);background:transparent}
+.outline:hover{background:var(--navy);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);font-weight:700;font-stretch:108%;line-height:1.1;font-size:1.2rem}
+.brand img{width:55px;height:48px}
+.brand span span{display:block;font-weight:450;font-size:1rem;font-stretch:100%}
+nav{display:flex;align-items:center;gap:28px}
+nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500}
+nav a:not(.btn):hover{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+nav .btn{min-height:44px;padding:6px 20px}
+.menu{display:none;background:none;border:2px solid var(--line);border-radius:6px;min-height:44px;padding:4px 16px;font-weight:600;color:var(--navy);cursor:pointer}
+
+/* hero */
+.hero{background:var(--sky);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:end}
+.hero-copy{padding-block:72px 84px;align-self:center}
+h1{font-size:clamp(2.5rem,4.9vw,4.15rem);letter-spacing:-.025em;line-height:1.01}
+.hero-copy p{margin-top:22px;max-width:46ch;font-size:1.25rem;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-copy .under{font-size:1.05rem;margin-top:22px}
+.growth{width:calc(100% + max(32px,(100vw - 1136px)/2));max-width:none;height:auto;margin-top:36px}
+
+/* account opening */
+.doors{display:grid;grid-template-columns:1.25fr 1fr;margin-top:44px}
+.door{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
+.door h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}
+.door p{margin-top:12px;max-width:44ch}
+.door ul{list-style:none;margin:22px 0 32px;width:100%}
+.door li{padding:11px 0;border-top:1px solid}
+.door .btn{margin-top:auto}
+.premium{border:2px solid var(--navy);background:var(--navy);color:#d3dfec;border-radius:10px 0 0 10px}
+.premium h3{color:#fff}
+.premium li{border-color:#33527a}
+.diy{border:2px solid var(--navy);border-left:0;border-radius:0 10px 10px 0}
+.diy li{border-color:var(--line)}
+.ready{display:grid;grid-template-columns:1fr 2.4fr;gap:20px 48px;margin-top:52px}
+.ready ul{list-style:none;columns:2;column-gap:48px}
+.ready li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line)}
+.fine{font-size:1rem;color:var(--soft);max-width:78ch;margin-top:28px}
+
+/* services */
+.shelf{margin-top:40px;border-top:2px solid var(--navy)}
+.shelf div{display:grid;grid-template-columns:1fr 2fr 1.1fr;gap:8px 40px;padding:24px 0;border-bottom:1px solid #a9bdd0;align-items:baseline}
+.shelf p:last-child{color:var(--navy);font-weight:600}
+
+/* approach */
+.way{display:grid;grid-template-columns:1fr 1.35fr;gap:40px 72px}
+.way dl>div{padding:22px 0;border-top:1px solid #33527a}
+.way dl>div:first-child{border:0;padding-top:4px}
+.way dt{color:#fff;font-weight:650;font-size:1.3rem;font-stretch:108%}
+.way dd{margin-top:4px;max-width:60ch}
+
+/* calculators */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 24px}
+.calc-tab{min-height:48px;padding:8px 22px;border:2px solid var(--line);border-radius:6px;background:#fff;font-weight:600;color:var(--navy);cursor:pointer}
+.calc-tab:hover{border-color:var(--navy)}
+.calc-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.calc-panel{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:var(--sky);border-radius:10px;padding:clamp(22px,4vw,44px)}
+.field{margin-bottom:26px}
+.calc-controls label{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px}
+.val{font-weight:700;color:var(--navy);font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer}
+.calc-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;border-top:2px solid var(--navy);padding-top:18px}
+.k{font-size:1rem;color:var(--soft)}
+.amt{font-size:1.4rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.25}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:1rem}
+.legend span::before{content:"";display:inline-block;width:22px;border-top:3px solid #b97f1c;margin-right:8px;vertical-align:middle}
+.legend .i::before{border-top:3px dashed var(--blue)}
+.calc-chart{width:100%;height:auto}
+.goal-result .big{font-size:clamp(2.6rem,5vw,3.8rem);font-weight:750;font-stretch:112%;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.goal-result .btn{margin-top:22px}
+.life-panel{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;background:var(--sky);border-radius:10px;padding:clamp(22px,4vw,44px)}
+.life-title{font-weight:700;font-size:1.35rem;color:var(--navy);font-stretch:108%}
+.life-badge{color:var(--gold-deep);margin-right:4px}
+.life-field{margin-top:16px}
+.life-field label{display:block;margin-bottom:6px}
+.life-field input,.life-field select,.review-form input,.review-form select,.review-form textarea{width:100%;min-height:50px;padding:10px 14px;background:#fff;border:1px solid #7e93a9;border-radius:6px}
+.life-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:12px 0;border-block:1px solid #a9bdd0}
+.life-switch{position:relative;width:52px;height:30px;flex:none;cursor:pointer}
+.life-switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.life-slider-track{position:absolute;inset:0;border-radius:30px;background:#6d8299;pointer-events:none}
+.life-slider-track::before{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:#fff;transition:transform .15s}
+.life-switch input:checked+.life-slider-track{background:var(--navy)}
+.life-switch input:checked+.life-slider-track::before{transform:translateX(22px)}
+.life-switch input:focus-visible+.life-slider-track{outline:3px solid var(--blue);outline-offset:3px}
+.life-subfields{display:none}.life-subfields.on{display:block}
+.life-hint{font-size:1rem;color:var(--soft);margin-top:4px}
+.life-results{grid-column:1/-1;border-top:2px solid var(--navy);padding-top:14px}
+.life-results.depletes{border-color:#a8371f}.life-results.sustains{border-color:#23713f}
+.life-result-row{display:flex;justify-content:space-between;gap:20px;padding:6px 0}
+.life-result-row .v{font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.life-note{margin-top:10px;max-width:80ch;color:var(--soft)}
+
+/* fund tools on home page */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin:32px 0 0;list-style:none}
+.kit li{border-top:1px solid #33527a;padding:20px 0 24px}
+.kit a{color:#fff;font-weight:650;font-size:1.3rem;font-stretch:108%;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.kit p{margin-top:6px}
+@media (max-width:960px){.kit{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.kit{grid-template-columns:1fr}}
+
+/* people and office */
+.meet{display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
+.person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:24px 0;border-top:1px solid #a9bdd0}
+.person:first-of-type{margin-top:28px}
+.person a:not(.btn){font-size:1.3rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.person a:not(.btn):hover{text-decoration:underline}
+.office{background:#fff;border-top:6px solid var(--gold);padding:clamp(26px,3.4vw,42px);align-self:start}
+address{font-style:normal;font-size:1.25rem;line-height:1.45;margin:16px 0 26px}
+
+/* review form */
+.review-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px}
+.review-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.review-form label{display:block;font-weight:550}
+.review-form label>*{margin-top:6px;font-weight:400}
+.review-form textarea{min-height:104px;resize:vertical}
+.full{grid-column:1/-1}
+.review-form button{justify-self:start}
+.review-form button[disabled]{opacity:.6;cursor:wait}
+.review-error{grid-column:1/-1;color:#a02a14}
+.review-success{border-top:6px solid var(--gold);padding-top:24px}
+.review-success p{margin-top:10px}
+
+footer{background:var(--navy);color:#c5d3e2;padding-block:60px 40px;font-size:1.05rem}
+footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:40px}
+.foot h2{font-size:1.4rem;color:#fff;letter-spacing:0}
+.foot h3{font-size:1.15rem;color:#fff;margin-bottom:8px}
+.foot p{margin-top:8px;max-width:38ch}
+.foot ul{list-style:none}.foot li{padding:4px 0}
+.disclaimer{font-size:1rem;margin-top:40px;padding-top:28px;border-top:1px solid #33527a;max-width:none}
+.disclaimer strong{color:#fff}
+.disclaimer p{max-width:105ch;margin-bottom:12px}
+.dock{display:none}
+
+@media (max-width:1080px){
+  .menu{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 32px 24px}
+  nav.open{display:flex}
+  nav a:not(.btn){padding:12px 0;border-bottom:1px solid var(--line)}
+  nav .btn{margin-top:18px}
+}
+@media (max-width:960px){
+  .hero .wrap,.doors,.way,.calc-panel,.life-panel,.meet,.review-grid,.ready{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:0}
+  .growth{width:100%}
+  .hero-copy{padding-block:48px 12px}
+  .premium{border-radius:10px 10px 0 0}
+  .diy{border:2px solid var(--navy);border-top:0;border-radius:0 0 10px 10px}
+  .shelf div{grid-template-columns:1fr 1.6fr}
+  .shelf p:last-child{grid-column:2}
+  .foot{grid-template-columns:1fr 1fr}
+  .calc-panel{gap:32px}
+}
+@media (max-width:600px){
+  .wrap{padding-inline:20px}
+  nav{padding-inline:20px}
+  .brand{font-size:1.1rem}
+  .actions .btn,.door .btn{width:100%}
+  .ready ul{columns:1}
+  .shelf div,.review-form,.foot{grid-template-columns:minmax(0,1fr)}
+  .shelf p:last-child{grid-column:1}
+  .calc-stats{grid-template-columns:1fr;gap:8px}
+  .calc-stat{display:flex;justify-content:space-between;align-items:baseline}
+  .dock{position:fixed;z-index:15;inset:auto 0 0;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .dock .btn{min-height:48px;padding:6px 10px}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.tool h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.tool{padding-top:56px}
+.mf-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;align-items:end;background:var(--sky);border-radius:10px;padding:clamp(22px,4vw,40px)}
+.mf-form label{display:block;margin-bottom:6px;font-weight:550}
+.mf-form input,.mf-form select{width:100%;height:52px;padding:8px 14px;background:#fff;border:1px solid #7e93a9;border-radius:6px}
+.picker{grid-column:span 2;position:relative}
+.picker ul{position:absolute;z-index:10;top:100%;left:0;right:0;margin-top:4px;max-height:320px;overflow:auto;list-style:none;background:#fff;border:1px solid var(--navy);border-radius:6px}
+.picker li{padding:11px 14px;border-bottom:1px solid var(--sky);line-height:1.3;cursor:pointer}
+.picker li[aria-selected=true],.picker li[role=option]:hover{background:var(--navy);color:#fff}
+.picker .note{color:var(--soft);cursor:default}
+.mf-form .review-error:empty{display:none}
+.mf-form .btn{grid-column:1/-1;justify-self:start}
+.mf-form .btn[disabled]{opacity:.7;cursor:wait}
+#results{scroll-margin-top:90px}
+#results:not(:empty){padding-top:56px}
+#results h2:focus{outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;margin:30px 0;border-block:2px solid var(--navy);padding-block:20px}
+.stats dt{color:var(--soft)}
+.stats dd{font-size:1.4rem;font-weight:700;color:var(--navy);line-height:1.25}
+.warn{margin:22px 0 0 1.2em;color:#7a3a06;max-width:80ch}
+.gap{margin:36px 0 6px}
+#mfChart{margin-top:18px}
+#mfChart text{font-size:15px;fill:#4a5d72}
+.plot{position:relative;touch-action:pan-y}
+.legend i,.tip i{display:inline-block;width:20px;margin-right:8px;vertical-align:middle}
+#mfChart .legend{margin-bottom:12px}#mfChart .legend span::before{display:none}
+.tip{position:absolute;top:8px;background:#fff;border:1px solid var(--navy);border-radius:6px;padding:8px 12px;font-size:1rem;line-height:1.35;pointer-events:none;max-width:min(320px,80%)}
+.tip>span,.tip>b{display:block}
+.scroll{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;font-size:1.25rem;color:var(--navy);padding-bottom:8px}
+th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:120px}
+th:first-child{text-align:left;padding-left:0;font-weight:500}
+thead th{border-bottom:2px solid var(--navy);color:var(--navy);line-height:1.25}
+td{font-weight:600}
+td small{display:block;font-weight:400;font-size:1rem;color:var(--soft)}
+details{margin-top:26px}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 0}
+.next{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;margin-top:44px;padding:24px 0;border-block:1px solid var(--line)}
+.next p{max-width:60ch}
+.notes{margin-top:56px;font-size:1rem;color:var(--soft)}
+.notes h2{font-size:1.35rem;letter-spacing:0}
+.notes p{margin-top:10px;max-width:90ch}
+@media (max-width:960px){.mf-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.mf-form>*,.picker{grid-column:1/-1}.mf-form .btn{justify-self:stretch}.stats{grid-template-columns:1fr 1fr;gap:16px}.stats dd{font-size:1.2rem}th,td{min-width:104px;padding-inline:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="55" height="48"><span>Pinnacle <span>Investment Services</span></span></a>
+    <button class="menu" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#calculators">Calculators</a>
+      <a href="mf-tools.html" aria-current="page">Mutual fund tools</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#review">Free review</a>
+      <a href="index.html#open-account" class="btn gold">Open an account</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band tool">
+  <div class="wrap">
+    <h1>Mutual fund tools</h1>
+    <p class="intro">Check how any mutual fund in India would have done for you, worked out from its actual past NAVs.</p>
+    <div class="tabs" role="group" aria-label="Choose a tool">
+      <button type="button" class="calc-tab" data-tool="sip">SIP returns</button>
+      <button type="button" class="calc-tab" data-tool="lumpsum">Lump sum returns</button>
+      <button type="button" class="calc-tab" data-tool="swp">SWP returns</button>
+      <button type="button" class="calc-tab" data-tool="stp">STP returns</button>
+      <button type="button" class="calc-tab" data-tool="rolling">Rolling returns</button>
+      <button type="button" class="calc-tab" data-tool="compare">NAV and fund comparison</button>
+    </div>
+    <form id="mfForm" class="mf-form" novalidate autocomplete="off">
+      <p id="mfIntro" class="full"></p>
+      <div class="picker" data-field="A"><label for="fundA" id="labelA">First fund (optional)</label><input id="fundA" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listA" placeholder="Type a fund name" spellcheck="false"><ul id="listA" role="listbox" aria-labelledby="labelA" hidden></ul></div>
+      <div class="picker" data-field="B"><label for="fundB" id="labelB">Second fund (optional)</label><input id="fundB" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listB" placeholder="Type a fund name" spellcheck="false"><ul id="listB" role="listbox" aria-labelledby="labelB" hidden></ul></div>
+      <div class="picker" data-field="C"><label for="fundC" id="labelC">Third fund (optional)</label><input id="fundC" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listC" placeholder="Type a fund name" spellcheck="false"><ul id="listC" role="listbox" aria-labelledby="labelC" hidden></ul></div>
+      <div class="picker" data-field="D"><label for="fundD" id="labelD">Fourth fund (optional)</label><input id="fundD" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listD" placeholder="Type a fund name" spellcheck="false"><ul id="listD" role="listbox" aria-labelledby="labelD" hidden></ul></div>
+      <div data-field="amount"><label for="amount" id="amountLabel">Amount (₹)</label><input id="amount" type="text" inputmode="numeric"></div>
+      <div data-field="monthly"><label for="monthly" id="monthlyLabel">Monthly amount (₹)</label><input id="monthly" type="text" inputmode="numeric"></div>
+      <div data-field="day"><label for="day">SIP date each month</label><select id="day"><option>1</option><option selected>5</option><option>10</option><option>15</option><option>20</option><option>25</option></select></div>
+      <div data-field="years"><label for="years">Holding period</label><select id="years"><option value="1">1 year</option><option value="3" selected>3 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10 years</option></select></div>
+      <div data-field="start"><label for="start">Start date</label><input id="start" type="date"></div>
+      <div data-field="end"><label for="end">End date</label><input id="end" type="date"></div>
+      <div data-field="span"><label for="span">Chart period</label><select id="span"><option value="1">1 year</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option><option value="0">Longest available</option></select></div>
+      <p id="mfError" class="review-error full" role="alert"></p>
+      <button class="btn gold" id="mfGo" type="submit">Show results</button>
+    </form>
+    <noscript><p>These tools need JavaScript. Please turn it on, or call us on +91 77349 22952.</p></noscript>
+    <div id="results"></div>
+    <div class="notes">
+      <h2>Please read before you use these numbers</h2>
+      <p>Past performance may or may not be sustained in future and is not a guarantee of future returns. These tools are for information only. They are not a recommendation to buy or sell any scheme.</p>
+      <p>Results leave out exit load, stamp duty, tax and any income paid out by IDCW options. When there is no NAV on a date, SIP instalments and first investments use the next available NAV. Returns under 1 year are not turned into yearly returns.</p>
+      <p>NAV data comes from <a href="https://www.mfapi.in/" target="_blank" rel="noopener">MFapi.in</a>, a free public service that is not run by us or by AMFI. It can be late or contain errors, so please confirm the NAV on the <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a> or fund house website before you invest.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>Pinnacle Investment Services</h2>
+        <p>Mangalam Tower-2, Plot No. 50, Nemi Nagar, Amrapali Marg, Vaishali Nagar, Jaipur, Rajasthan 302021</p>
+        <p>AMFI Registered Mutual Fund Distributor, <span style="white-space:nowrap">ARN-329310</span></p>
+      </div>
+      <div>
+        <h3>Open an account</h3>
+        <ul>
+          <li><a href="https://jplus.jainam.in/refer/VgqtOKAdgti5" target="_blank" rel="noopener">Premium account</a></li>
+          <li><a href="https://jplus.jainam.in/refer/Ke3tMqgsStTx" target="_blank" rel="noopener">DIY account</a></li>
+          <li><a href="index.html#review">Free portfolio review</a></li>
+          <li><a href="mf-tools.html">Mutual fund tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <ul>
+          <li>Manoj: <a href="tel:+917734922952">+91 77349 22952</a></li>
+          <li>Rajkumar: <a href="tel:+919799327236">+91 97993 27236</a></li>
+          <li><a href="mailto:pinnacleinvestment.service@gmail.com">pinnacleinvestment.service@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</strong></p>
+      <p>Pinnacle Investment Services is an AMFI-registered Mutual Fund Distributor (ARN-329310) and does not act as an Investment Adviser under SEBI regulations. Bonds, NCDs and Fixed Deposits carry credit, interest-rate and liquidity risk; please read the relevant offer document or prospectus carefully before investing. Past performance of any scheme is not indicative of future returns. Tax-planning information shared on this site is general in nature and not a substitute for advice from a qualified tax professional. Calculator results are illustrative only and not a guarantee of future returns.</p>
+      <p>Account opening links are referral links to Jainam’s website. Accounts are opened and maintained by Jainam under its own terms and charges. Investments in the securities market are subject to market risks; read all related documents carefully before investing.</p>
+      <p>&copy; <span id="year"></span> Pinnacle Investment Services. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn gold" href="index.html#open-account">Open an account</a>
+  <a class="btn outline" href="https://wa.me/917734922952" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.textContent = open ? 'Close' : 'Menu';
+  }
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+</script>
+<script src="mf-tools.js"></script>
+</body>
+</html>

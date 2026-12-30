@@ -175,6 +175,29 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 @media (max-width:960px){.kit{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.kit{grid-template-columns:1fr}}
 
+/* NFO list */
+.nfo{list-style:none;margin-top:28px;border-top:2px solid var(--navy)}
+.nfo li{display:grid;grid-template-columns:1.6fr 1.2fr auto;gap:12px 40px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.nfo .when{font-weight:700;color:var(--gold-deep)}
+.nfo .act{display:flex;flex-direction:column;gap:8px;align-items:center}
+.soon,#nfoPage h2:first-child{margin-top:48px}
+#nfoHome .more{margin-top:24px}
+@media (max-width:760px){.nfo li{grid-template-columns:minmax(0,1fr)}.nfo .act{align-items:flex-start}}
+
+/* team and testimonials */
+.leaf{margin-top:32px;border-radius:10px;width:min(100%,340px);height:auto}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:40px}
+.member{border-top:6px solid var(--gold);padding-top:24px}
+.member img{width:180px;height:210px;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:20px}
+.member h3{font-size:1.7rem}
+.member ul{list-style:none;margin-top:14px}
+.member li{padding:10px 0;border-bottom:1px solid var(--line)}
+.said{columns:3 300px;column-gap:48px;margin-top:36px}
+.said figure{break-inside:avoid;padding-bottom:32px}
+.said blockquote{font-size:1.3rem;line-height:1.4;color:var(--navy);font-weight:500}
+.said figcaption{margin-top:10px;color:var(--soft)}
+@media (max-width:600px){.team{grid-template-columns:minmax(0,1fr)}}
+
 /* people and office */
 .meet{display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
 .person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:24px 0;border-top:1px solid #a9bdd0}
@@ -254,8 +277,9 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
       <a href="#services">Services</a>
       <a href="#calculators">Calculators</a>
       <a href="mf-tools.html">Mutual fund tools</a>
+      <a href="nfo.html">NFOs</a>
+      <a href="#team">About us</a>
       <a href="#contact">Contact</a>
-      <a href="#review">Free review</a>
       <a href="#open-account" class="btn gold">Open an account</a>
     </nav>
   </div>
@@ -337,6 +361,7 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
     <div>
       <h2>Wealth, like a bonsai, is shaped slowly</h2>
       <p class="intro">We start with what the money is for, and choose investments after that.</p>
+      <img class="leaf" src="bonsai-detail.jpg" alt="A bonsai tree beside growing stacks of coins" width="708" height="840" loading="lazy">
     </div>
     <dl>
       <div><dt>Goals first</dt><dd>A home, an education, a retirement. We work backwards from the goal, not around the fund of the month.</dd></div>
@@ -344,6 +369,14 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
       <div><dt>Free tax planning</dt><dd>We help you use ELSS, debt and fixed income in a tax-efficient way.</dd></div>
       <div><dt>Free portfolio review</dt><dd>Bring what you already own. We check fees, overlaps and risk, and explain what we find in plain language.</dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="band" id="nfoHome" hidden>
+  <div class="wrap">
+    <h2>NFOs open now</h2>
+    <ul class="nfo"></ul>
+    <p class="more"><a href="nfo.html">See all NFOs, including those opening soon</a></p>
   </div>
 </section>
 
@@ -501,6 +534,37 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
   </div>
 </section>
 
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>The people you will work with</h2>
+    <div class="team">
+      <div class="member">
+        <img src="manoj.jpg" alt="Manoj Kumar Jonwal" onerror="this.remove()">
+        <h3>Manoj Kumar Jonwal</h3>
+        <ul>
+          <li>AMFI Registered Mutual Fund Distributor</li>
+          <li>ARN holder, ARN-329310</li>
+        </ul>
+      </div>
+      <div class="member">
+        <img src="rajkumar.jpg" alt="Rajkumar Jonwal" onerror="this.remove()">
+        <h3>Rajkumar Jonwal</h3>
+        <ul>
+          <li>7 years of experience in equity, mutual funds, and futures and options</li>
+          <li>Holds the NISM Research Analyst certification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="testimonials" style="padding-top:0" hidden>
+  <div class="wrap">
+    <h2>What our customers say</h2>
+    <div class="said" id="saidList"></div>
+  </div>
+</section>
+
 <section class="band sky" id="contact">
   <div class="wrap meet">
     <div>
@@ -610,6 +674,7 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
           <li><a href="https://jplus.jainam.in/refer/Ke3tMqgsStTx" target="_blank" rel="noopener">DIY account</a></li>
           <li><a href="#review">Free portfolio review</a></li>
           <li><a href="mf-tools.html">Mutual fund tools</a></li>
+          <li><a href="nfo.html">New fund offers (NFOs)</a></li>
         </ul>
       </div>
       <div>
@@ -933,6 +998,21 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:#6f8cae}
       errorBox.textContent = "Something went wrong sending this. Please try again, or email us directly at pinnacleinvestment.service@gmail.com.";
     });
   });
+
+  // Testimonials come from testimonials.txt; the section stays hidden while the file is empty
+  fetch('testimonials.txt', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(text => {
+    const list = document.getElementById('saidList');
+    text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(line => {
+      if (!line.trim() || line.trim()[0] === '#') return;
+      const p = line.split('|').map(x => x.trim()), words = p.slice(2).join(' | ');
+      if (!p[0] || !words) return;
+      const f = document.createElement('figure'), q = document.createElement('blockquote'), c = document.createElement('figcaption');
+      q.textContent = '\u201c' + words + '\u201d'; c.textContent = p[0] + (p[1] ? ', ' + p[1] : '');
+      f.append(q, c); list.append(f);
+    });
+    document.getElementById('testimonials').hidden = !list.children.length;
+  }).catch(() => {});
 </script>
+<script src="nfo.js"></script>
 </body>
 </html>

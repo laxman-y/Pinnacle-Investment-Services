@@ -151,6 +151,29 @@ input[type=range]{width:100%;height:28px;accent-color:var(--blue);cursor:pointer
 @media (max-width:960px){.kit{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.kit{grid-template-columns:1fr}}
 
+/* NFO list */
+.nfo{list-style:none;margin-top:28px;border-top:2px solid var(--navy)}
+.nfo li{display:grid;grid-template-columns:1.6fr 1.2fr auto;gap:12px 40px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.nfo .when{font-weight:700;color:var(--gold-deep)}
+.nfo .act{display:flex;flex-direction:column;gap:8px;align-items:center}
+.soon,#nfoPage h2:first-child{margin-top:48px}
+#nfoHome .more{margin-top:24px}
+@media (max-width:760px){.nfo li{grid-template-columns:minmax(0,1fr)}.nfo .act{align-items:flex-start}}
+
+/* team and testimonials */
+.leaf{margin-top:32px;border-radius:10px;width:min(100%,340px);height:auto}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:40px}
+.member{border-top:6px solid var(--gold);padding-top:24px}
+.member img{width:180px;height:210px;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:20px}
+.member h3{font-size:1.7rem}
+.member ul{list-style:none;margin-top:14px}
+.member li{padding:10px 0;border-bottom:1px solid var(--line)}
+.said{columns:3 300px;column-gap:48px;margin-top:36px}
+.said figure{break-inside:avoid;padding-bottom:32px}
+.said blockquote{font-size:1.3rem;line-height:1.4;color:var(--navy);font-weight:500}
+.said figcaption{margin-top:10px;color:var(--soft)}
+@media (max-width:600px){.team{grid-template-columns:minmax(0,1fr)}}
+
 /* people and office */
 .meet{display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
 .person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:24px 0;border-top:1px solid #a9bdd0}
@@ -274,8 +297,9 @@ details{margin-top:26px}summary{cursor:pointer;font-weight:600;color:var(--blue)
       <a href="index.html#services">Services</a>
       <a href="index.html#calculators">Calculators</a>
       <a href="mf-tools.html" aria-current="page">Mutual fund tools</a>
+      <a href="nfo.html">NFOs</a>
+      <a href="index.html#team">About us</a>
       <a href="index.html#contact">Contact</a>
-      <a href="index.html#review">Free review</a>
       <a href="index.html#open-account" class="btn gold">Open an account</a>
     </nav>
   </div>
@@ -337,6 +361,7 @@ details{margin-top:26px}summary{cursor:pointer;font-weight:600;color:var(--blue)
           <li><a href="https://jplus.jainam.in/refer/Ke3tMqgsStTx" target="_blank" rel="noopener">DIY account</a></li>
           <li><a href="index.html#review">Free portfolio review</a></li>
           <li><a href="mf-tools.html">Mutual fund tools</a></li>
+          <li><a href="nfo.html">New fund offers (NFOs)</a></li>
         </ul>
       </div>
       <div>

@@ -1,0 +1,12 @@
+# NFO LIST FOR THE WEBSITE
+# Write one NFO on each line, with | between the parts:
+#
+# Fund name | Category | Opens | Closes | Minimum amount | Link to scheme document
+#
+# Dates must be DD-MM-YYYY. The link is optional.
+# Closed NFOs disappear from the website by themselves after the closing date.
+# Lines that start with # are not shown. Example (not a real fund):
+# Example Flexi Cap Fund | Equity, flexi cap | 05-01-2027 | 19-01-2027 | 500 | https://www.example.com/document.pdf
+#
+# Write your NFOs below this line:
+

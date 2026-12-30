@@ -1,0 +1,10 @@
+# CUSTOMER TESTIMONIALS FOR THE WEBSITE
+# Write one on each line, with | between the parts:
+#
+# Customer name | Place | What the customer said
+#
+# Use real customers only, with their permission. Do not promise or quote returns.
+# Lines that start with # are not shown. The section stays hidden until you add one.
+#
+# Write your testimonials below this line:
+

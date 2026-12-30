@@ -1,5 +1,5 @@
 /* Mutual fund tools for Pinnacle Investment Services.
-   NAV history comes from the public MFapi.in service. */
+ Fund NAV history is loaded from API below. */
 (function (root) {
   'use strict';
   var API = 'https://api.mfapi.in/mf';
